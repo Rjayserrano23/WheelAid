@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WheelAid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s4-6 9-6 9 6 9 6-4 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.1A10 10 0 0 1 12 6c5 0 9 6 9 6a16 16 0 0 1-3.2 3.7M6.6 7.6A16 16 0 0 0 3 12s4 6 9 6c1.3 0 2.5-.3 3.6-.8"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 20h18zM12 10v4M12 17v.5"/></symbol>
+  <symbol id="i-tire" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5 5L3 18l3 3 6.7-6.7a4 4 0 0 0 5-5l-2.5 2.5-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z" fill="#e0201b" stroke="#e0201b" stroke-width="2"/><path d="M12 9.5v5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="17.2" r="1.1" fill="#fff" stroke="none"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14v-5l-2-5H7L5 12v5z"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/><path d="M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
+
+<!-- Login / Register -->
+<div class="auth" id="auth">
+  <aside class="brand" aria-hidden="true">
+    <h2>Welcome to WheelAid!</h2>
+    <p>Your trusted platform for finding nearby vulcanizing shops, roadside assistance, and tire repair services. Get the help you need anytime, anywhere, and get back on the road with ease.</p>
+  </aside>
+
+  <main class="auth-main">
+    <button class="theme" id="theme" type="button"></button>
+
+    <form class="form" id="f-login" data-view="login" novalidate>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to access your account</p>
+
+      <div class="field">
+        <input type="email" id="login-email" placeholder="Enter your email" autocomplete="email" aria-label="Email" data-rule="email">
+        <span class="icon" aria-hidden="true"><svg class="ic"><use href="#i-mail"/></svg></span>
+      </div>
+      <div class="err">Enter a valid email address.</div>
+
+      <div class="field">
+        <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" aria-label="Password" data-rule="required">
+        <button class="icon eye" type="button" data-for="login-password" aria-label="Show password"><svg class="ic off"><use href="#i-eyeoff"/></svg><svg class="ic on"><use href="#i-eye"/></svg></button>
+      </div>
+      <div class="err">Enter your password.</div>
+
+      <div class="row">
+        <label class="check"><input type="checkbox" id="login-remember" checked> Remember me</label>
+        <button class="link-btn" type="button" id="forgot-open">Forgot password?</button>
+      </div>
+
+      <div class="spacer"></div>
+      <button class="btn" type="submit">Log in</button>
+      <button class="btn ghost demo-btn" type="button" id="demo-login">Use demo account (Xen)</button>
+      <p class="foot">New member? <a href="#register">Register now</a></p>
+    </form>
+
+    <form class="form" id="f-register" data-view="register" hidden novalidate>
+      <h1>Create account</h1>
+      <p class="sub">Register to get started</p>
+
+      <div class="field"><input type="text" id="reg-name" placeholder="Full name" autocomplete="name" aria-label="Full name" data-rule="required"></div>
+      <div class="err">Enter your full name.</div>
+
+      <div class="field">
+        <input type="email" id="reg-email" placeholder="Enter your email" autocomplete="email" aria-label="Email" data-rule="email">
+        <span class="icon" aria-hidden="true"><svg class="ic"><use href="#i-mail"/></svg></span>
+      </div>
+      <div class="err">Enter a valid email address.</div>
+
+      <div class="field">
+        <input type="tel" id="reg-phone" placeholder="Phone number (09xx xxx xxxx)" autocomplete="tel" aria-label="Phone number" data-rule="phone">
+        <span class="icon" aria-hidden="true"><svg class="ic"><use href="#i-phone"/></svg></span>
+      </div>
+      <div class="err">Enter a valid phone number (at least 10 digits).</div>
+
+      <div class="field">
+        <input type="password" id="reg-password" placeholder="Password" autocomplete="new-password" aria-label="Password" data-rule="min8">
+        <button class="icon eye" type="button" data-for="reg-password" aria-label="Show password"><svg class="ic off"><use href="#i-eyeoff"/></svg><svg class="ic on"><use href="#i-eye"/></svg></button>
+      </div>
+      <div class="err">Use at least 8 characters.</div>
+
+      <div class="field">
+        <input type="password" id="reg-confirm" placeholder="Confirm password" autocomplete="new-password" aria-label="Confirm password" data-rule="match">
+        <button class="icon eye" type="button" data-for="reg-confirm" aria-label="Show password"><svg class="ic off"><use href="#i-eyeoff"/></svg><svg class="ic on"><use href="#i-eye"/></svg></button>
+      </div>
+      <div class="err">Passwords don’t match.</div>
+
+      <p class="lbl">Driver’s license <span class="opt">(for verification)</span></p>
+      <div class="field license" id="license-field">
+        <label class="drop" id="license-drop">
+          <input type="file" id="license-input" accept="image/*" data-rule="file" aria-label="Upload driver’s license photo">
+          <svg class="ic"><use href="#i-camera"/></svg>
+          <strong>Upload license photo</strong>
+          <small>Front of your license. Make sure the details are clear.</small>
+        </label>
+        <div class="license-preview" id="license-preview" hidden>
+          <img id="license-img" alt="Driver’s license preview">
+          <button type="button" id="license-remove">Remove</button>
+        </div>
+      </div>
+      <div class="err">Upload a photo of your driver’s license.</div>
+
+      <div class="field"><label class="check"><input type="checkbox" data-rule="checked"> I agree to the terms of use and privacy policy</label></div>
+      <div class="err">Agree to the terms to continue.</div>
+
+      <div class="spacer"></div>
+      <button class="btn" type="submit">Create account</button>
+      <p class="foot">Already a member? <a href="#login">Log in</a></p>
+    </form>
+  </main>
+</div>
+
+<!-- Home -->
+<section class="home2" data-view="home" hidden>
+  <div class="container">
+    <div class="topbar">
+      <a class="who who-link" href="#profile">
+        <span class="avatar" id="avatar">X</span>
+        <div><small>Welcome back</small><strong>Hi, <span data-name>Xen</span></strong></div>
+      </a>
+      <div class="topbar-actions">
+        <button class="bell round theme-icon" id="home-theme" type="button" aria-label="Toggle color theme"><svg class="ic"><use href="#i-sun"/></svg></button>
+        <button class="bell round" id="notif-btn" type="button" aria-label="Notifications"><svg class="ic"><use href="#i-bell"/></svg><i class="dot" id="notif-dot" hidden></i></button>
+      </div>
+    </div>
+
+    <!-- Active request / booking live banner -->
+    <a class="active-banner" id="active-banner" href="#bookings" hidden>
+      <span class="chip"><svg class="ic"><use href="#i-tire"/></svg></span>
+      <div>
+        <strong id="banner-title">Active request</strong>
+        <small id="banner-sub"></small>
+      </div>
+      <span class="banner-pill" id="banner-status">In progress</span>
+    </a>
+
+    <div class="hero">
+      <span class="tile lg"><svg class="ic"><use href="#i-warn"/></svg></span>
+      <div><h3>Flat tire or stuck on the road?</h3><p>Get immediate roadside assistance for flat tires and emergencies.</p></div>
+      <a class="cta" href="#rescue">Request rescue</a>
+    </div>
+
+    <h2 class="title-sm">Services</h2>
+    <div class="grid2 two-col">
+      <a class="tile-card" href="#service">
+        <span class="chip"><svg class="ic"><use href="#i-home"/></svg></span><strong>Home Service</strong><small>A technician comes to you</small>
+      </a>
+      <a class="tile-card" href="#bookings">
+        <span class="chip"><svg class="ic"><use href="#i-list"/></svg></span><strong>My Bookings</strong><small id="home-booking-count">Track requests &amp; history</small>
+      </a>
+    </div>
+
+    <h2 class="title-sm">Nearby shops</h2>
+    <div class="map-controls">
+      <div class="search-box">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="search" id="shop-search" placeholder="Search shops or address…" aria-label="Search nearby shops">
+      </div>
+      <div class="sortbar" id="map-filter" role="group" aria-label="Filter map shops">
+        <button class="chipbtn on" type="button" data-filter="all">All</button>
+        <button class="chipbtn" type="button" data-filter="open">Open now</button>
+        <button class="chipbtn" type="button" data-filter="24h">24 hours</button>
+      </div>
+    </div>
+
+    <div class="map-slot">
+      <div class="map" id="map">
+        <svg viewBox="0 0 600 400" role="group" aria-label="Sample map of nearby shops">
+          <rect class="m-bg" width="600" height="400"/>
+          <rect class="m-park" x="30" y="250" width="150" height="110" rx="16"/>
+          <rect class="m-park" x="470" y="20" width="110" height="70" rx="14"/>
+          <path class="m-water" d="M0 335C90 315 150 360 230 400H0z"/>
+          <g class="road">
+            <path stroke-width="16" d="M0 200H600M290 0V400"/>
+            <path stroke-width="10" d="M0 110H600M0 300H600M440 0V400M150 0C165 120 120 260 175 400"/>
+          </g>
+          <circle class="pulse" cx="290" cy="215" r="18"/>
+          <circle cx="290" cy="215" r="8" fill="#3478f6" stroke="#fff" stroke-width="3"><title>You are here</title></circle>
+          <polyline class="route-casing" id="route-casing" points="" hidden/>
+          <polyline class="route" id="route-line" points="" hidden/>
+          <g id="pins"></g>
+        </svg>
+        <span class="map-tag" id="map-tag">Sample map · tap a pin for details</span>
+      </div>
+      <article class="shop" id="shop" aria-live="polite" hidden>
+        <div class="shop-head"><strong id="shop-name"></strong><span class="rating" id="shop-rating"></span></div>
+        <p class="shop-status" id="shop-status"></p>
+        <ul class="shop-info">
+          <li><svg class="ic"><use href="#i-pin"/></svg><span id="shop-address"></span></li>
+          <li><svg class="ic"><use href="#i-clock"/></svg><span id="shop-hours"></span></li>
+          <li><svg class="ic"><use href="#i-phone"/></svg><span id="shop-phone"></span></li>
+        </ul>
+        <p class="route-info" id="route-info" hidden></p>
+        <div class="shop-actions">
+          <button class="btn" id="directions" type="button">Directions</button>
+          <button class="btn ghost" id="shop-call" type="button">Call</button>
+          <button class="btn ghost" id="shop-book" type="button">Book</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Rescue request -->
+<section class="rescue" data-view="rescue" hidden>
+  <div class="container">
+    <div class="topbar"><a class="back" href="#home"><svg class="ic"><use href="#i-back"/></svg>Back</a></div>
+    <h1 class="rescue-title">Request rescue</h1>
+    <p class="rescue-sub">Tell us what happened and we’ll send help.</p>
+
+    <form id="rescue-form" novalidate>
+      <section class="panel">
+        <h2 class="sec" id="s1"><b>1</b>What happened?</h2>
+        <div class="opts" role="radiogroup" aria-labelledby="s1">
+          <label class="opt-card"><input type="radio" name="problem" value="Flat tire" checked><span><svg class="ic"><use href="#i-tire"/></svg>Flat tire</span></label>
+          <label class="opt-card"><input type="radio" name="problem" value="Tire blowout"><span><svg class="ic"><use href="#i-bolt"/></svg>Tire blowout</span></label>
+          <label class="opt-card"><input type="radio" name="problem" value="Won’t hold air"><span><svg class="ic"><use href="#i-wind"/></svg>Won’t hold air</span></label>
+          <label class="opt-card"><input type="radio" name="problem" value="Other"><span><svg class="ic"><use href="#i-more"/></svg>Other</span></label>
+        </div>
+        <div class="photos" id="photos" hidden>
+          <p class="lbl">Add photos of the problem <span class="opt">(up to 3)</span></p>
+          <p class="hint">Photos help the technician bring the right tools.</p>
+          <div class="thumbs" id="thumbs">
+            <label class="add" id="add-photo">
+              <input type="file" id="photo-input" accept="image/*" multiple aria-label="Add photo">
+              <svg class="ic"><use href="#i-camera"/></svg><span>Add photo</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec" id="s2"><b>2</b>Your vehicle</h2>
+        <div id="rescue-saved-vehicles" class="saved-pills" hidden></div>
+        <div class="opts four" role="radiogroup" aria-labelledby="s2">
+          <label class="opt-card"><input type="radio" name="vehicle" value="Motorcycle"><span>Motorcycle</span></label>
+          <label class="opt-card"><input type="radio" name="vehicle" value="Car" checked><span>Car</span></label>
+          <label class="opt-card"><input type="radio" name="vehicle" value="Van / SUV"><span>Van / SUV</span></label>
+          <label class="opt-card"><input type="radio" name="vehicle" value="Truck"><span>Truck</span></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec"><b>3</b>Where are you?</h2>
+        <div class="loc">
+          <span class="chip"><svg class="ic"><use href="#i-pin"/></svg></span>
+          <div><strong id="rescue-loc-title">Current location</strong><small id="rescue-loc-sub">Tap GPS below or type your street location</small></div>
+        </div>
+        <button class="btn ghost small" id="rescue-gps" type="button">Detect my GPS location</button>
+        <label class="lbl" for="rescue-address">Street / highway location</label>
+        <div class="field"><input type="text" id="rescue-address" name="location" placeholder="e.g. Rizal Ave near Km 42" data-rule="required"></div>
+        <div class="err">Enter your location or tap Detect my GPS location.</div>
+        <label class="lbl" for="rescue-landmark">Nearby landmark <span class="opt">(optional)</span></label>
+        <div class="field"><input type="text" id="rescue-landmark" name="landmark" placeholder="e.g. in front of the gas station"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec"><b>4</b>Contact &amp; payment</h2>
+        <label class="lbl" for="rescue-phone">Phone number</label>
+        <div class="field"><input type="tel" id="rescue-phone" name="phone" placeholder="09xx xxx xxxx" autocomplete="tel" data-rule="phone"></div>
+        <div class="err">Enter a phone number the technician can call.</div>
+        <label class="lbl">Payment method</label>
+        <div class="opts three" role="radiogroup" aria-label="Payment method">
+          <label class="opt-card"><input type="radio" name="rescue-pay" value="Cash" checked><span>Cash</span></label>
+          <label class="opt-card"><input type="radio" name="rescue-pay" value="GCash"><span>GCash</span></label>
+          <label class="opt-card"><input type="radio" name="rescue-pay" value="Card"><span>Card</span></label>
+        </div>
+        <label class="lbl" for="rescue-notes" style="margin-top:14px">Notes <span class="opt">(optional)</span></label>
+        <div class="field"><textarea id="rescue-notes" name="notes" rows="3" placeholder="Anything the technician should know?"></textarea></div>
+      </section>
+
+      <div class="submit-bar">
+        <p class="book-sum" id="rescue-est"></p>
+        <button class="btn" type="submit">Send rescue request</button>
+      </div>
+    </form>
+
+    <div class="panel sent" id="rescue-sent" hidden>
+      <span class="ok-badge"><svg class="ic"><use href="#i-check"/></svg></span>
+      <h2>Request sent</h2>
+      <p id="rescue-id"></p>
+      <p class="summary" id="rescue-summary"></p>
+
+      <div class="tech-card" id="tech-card" hidden>
+        <div class="tech-avatar" id="tech-avatar">M</div>
+        <div class="tech-info">
+          <strong id="tech-name"></strong>
+          <small id="tech-meta"></small>
+        </div>
+        <div class="tech-btns">
+          <button class="icon-pill" id="tech-call" type="button" aria-label="Call technician"><svg class="ic"><use href="#i-phone"/></svg></button>
+          <button class="icon-pill" id="tech-chat" type="button" aria-label="Message technician"><svg class="ic"><use href="#i-chat"/></svg></button>
+        </div>
+      </div>
+
+      <ol class="steps" id="rescue-steps">
+        <li class="done">Request received</li>
+        <li>Technician assigned</li>
+        <li>On the way</li>
+        <li>Service completed</li>
+      </ol>
+      <p class="eta" id="rescue-eta" role="status"></p>
+      <div class="shop-actions">
+        <button class="btn ghost" id="rescue-cancel" type="button">Cancel request</button>
+        <button class="btn ghost" id="rescue-complete" type="button" hidden>Mark completed</button>
+        <a class="btn" href="#home">Back to home</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Home service booking -->
+<section class="rescue" data-view="service" hidden>
+  <div class="container">
+    <div class="topbar"><a class="back" href="#home"><svg class="ic"><use href="#i-back"/></svg>Back</a></div>
+    <h1 class="rescue-title">Home service</h1>
+    <p class="rescue-sub">Choose a shop, pick a service and book a time. The technician comes to your home.</p>
+
+    <form id="service-form" novalidate>
+      <section class="panel">
+        <h2 class="sec"><b>1</b>Choose a shop</h2>
+        <div class="sortbar" id="sortbar" role="group" aria-label="Sort shops">
+          <button class="chipbtn on" type="button" data-sort="rec">Recommended</button>
+          <button class="chipbtn" type="button" data-sort="rating">Top rated</button>
+          <button class="chipbtn" type="button" data-sort="near">Nearest</button>
+        </div>
+        <div class="shoplist" id="shoplist" role="radiogroup" aria-label="Shop"></div>
+        <p class="cal-hint" style="margin:12px 0 0">Ratings, reviews and prices are sample data.</p>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec"><b>2</b>Services offered</h2>
+        <div class="opts list" id="svclist" role="radiogroup" aria-label="Service"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec"><b>3</b>Pick a date and time</h2>
+        <div class="cal-head">
+          <button class="cal-nav" id="cal-prev" type="button" aria-label="Previous month"><svg class="ic"><use href="#i-back"/></svg></button>
+          <strong id="cal-title" aria-live="polite"></strong>
+          <button class="cal-nav" id="cal-next" type="button" aria-label="Next month"><svg class="ic" style="transform:rotate(180deg)"><use href="#i-back"/></svg></button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <p class="cal-hint" id="cal-hint"></p>
+        <p class="slots-title">Available times</p>
+        <div class="slots" id="slots" role="radiogroup" aria-label="Time slot"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec"><b>4</b>Where?</h2>
+        <button class="btn ghost small" id="use-loc" type="button">Use my current location</button>
+        <label class="lbl" for="svc-address">Home address</label>
+        <div class="field"><input type="text" id="svc-address" name="address" placeholder="House no., street, barangay" autocomplete="street-address" data-rule="required"></div>
+        <div class="err">Enter the address where we should go.</div>
+        <label class="lbl" for="svc-landmark">Landmark <span class="opt">(optional)</span></label>
+        <div class="field"><input type="text" id="svc-landmark" name="landmark" placeholder="e.g. green gate, beside the store"></div>
+      </section>
+
+      <section class="panel">
+        <h2 class="sec"><b>5</b>Vehicle, payment &amp; contact</h2>
+        <div id="svc-saved-vehicles" class="saved-pills" hidden></div>
+        <div class="opts four" role="radiogroup" aria-label="Vehicle">
+          <label class="opt-card"><input type="radio" name="svc-vehicle" value="Motorcycle"><span>Motorcycle</span></label>
+          <label class="opt-card"><input type="radio" name="svc-vehicle" value="Car" checked><span>Car</span></label>
+          <label class="opt-card"><input type="radio" name="svc-vehicle" value="Van / SUV"><span>Van / SUV</span></label>
+          <label class="opt-card"><input type="radio" name="svc-vehicle" value="Truck"><span>Truck</span></label>
+        </div>
+        <div class="stepper" style="margin:14px 0 16px">
+          <span>Number of tires</span>
+          <div><button type="button" id="tires-minus" aria-label="Fewer tires">−</button><output id="tires-out" aria-live="polite">1</output><button type="button" id="tires-plus" aria-label="More tires">+</button></div>
+        </div>
+        <label class="lbl">Payment method</label>
+        <div class="opts three" role="radiogroup" aria-label="Payment method" style="margin-bottom:14px">
+          <label class="opt-card"><input type="radio" name="svc-pay" value="Cash" checked><span>Cash</span></label>
+          <label class="opt-card"><input type="radio" name="svc-pay" value="GCash"><span>GCash</span></label>
+          <label class="opt-card"><input type="radio" name="svc-pay" value="Card"><span>Card</span></label>
+        </div>
+        <label class="lbl" for="svc-phone">Phone number</label>
+        <div class="field"><input type="tel" id="svc-phone" name="phone" placeholder="09xx xxx xxxx" autocomplete="tel" data-rule="phone"></div>
+        <div class="err">Enter a phone number the technician can call.</div>
+        <label class="lbl" for="svc-notes">Notes <span class="opt">(optional)</span></label>
+        <div class="field"><textarea id="svc-notes" name="notes" rows="3" placeholder="Anything the technician should know?"></textarea></div>
+      </section>
+
+      <div class="submit-bar">
+        <p class="book-sum" id="book-sum"></p>
+        <button class="btn" type="submit">Book technician</button>
+      </div>
+    </form>
+
+    <div class="panel sent" id="service-sent" hidden>
+      <span class="ok-badge"><svg class="ic"><use href="#i-check"/></svg></span>
+      <h2>Booking confirmed</h2>
+      <p id="svc-id"></p>
+      <dl class="recap">
+        <div><dt>Shop</dt><dd id="r-shop"></dd></div>
+        <div><dt>Service</dt><dd id="r-service"></dd></div>
+        <div><dt>When</dt><dd id="r-when"></dd></div>
+        <div><dt>Where</dt><dd id="r-where"></dd></div>
+        <div><dt>Vehicle</dt><dd id="r-vehicle"></dd></div>
+        <div><dt>Payment</dt><dd id="r-pay"></dd></div>
+        <div><dt>Estimate</dt><dd id="r-est"></dd></div>
+      </dl>
+      <ol class="steps" id="svc-steps">
+        <li class="done">Booking received</li>
+        <li>Shop confirmed</li>
+        <li>Day of service</li>
+      </ol>
+      <p class="eta">We’ll call you about 30 minutes before the technician arrives.</p>
+      <div class="shop-actions">
+        <button class="btn ghost" id="svc-cancel" type="button">Cancel booking</button>
+        <a class="btn" href="#bookings">View in Activity</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Activity / Bookings History -->
+<section class="rescue" data-view="bookings" hidden>
+  <div class="container app-page">
+    <div class="topbar">
+      <h1 class="rescue-title" style="margin:0">Activity</h1>
+      <a class="cta sm" href="#rescue">New rescue</a>
+    </div>
+    <p class="rescue-sub">Track active requests, manage bookings, and rate past services.</p>
+
+    <div class="sortbar" id="booking-filter" role="group" aria-label="Filter bookings">
+      <button class="chipbtn on" type="button" data-bf="all">All</button>
+      <button class="chipbtn" type="button" data-bf="active">Active</button>
+      <button class="chipbtn" type="button" data-bf="completed">Completed</button>
+      <button class="chipbtn" type="button" data-bf="cancelled">Cancelled</button>
+    </div>
+
+    <div class="booking-list" id="booking-list"></div>
+  </div>
+</section>
+
+<!-- Profile & Saved Vehicles -->
+<section class="rescue" data-view="profile" hidden>
+  <div class="container app-page">
+    <div class="topbar">
+      <h1 class="rescue-title" style="margin:0">Profile</h1>
+      <button class="btn ghost inline-btn" id="profile-theme" type="button">Theme</button>
+    </div>
+    <p class="rescue-sub">Manage your account details, saved vehicles, and preferences.</p>
+
+    <section class="panel">
+      <div class="profile-head">
+        <span class="avatar lg" id="profile-avatar">X</span>
+        <div>
+          <strong id="profile-display-name">Xen</strong>
+          <small id="profile-display-email">xen@wheelaid.ph</small>
+          <span class="status-badge ok" id="license-badge">License verified</span>
+        </div>
+      </div>
+      <form id="profile-form" novalidate>
+        <label class="lbl" for="prof-name">Full name</label>
+        <div class="field"><input type="text" id="prof-name" data-rule="required"></div>
+        <div class="err">Enter your name.</div>
+        <label class="lbl" for="prof-phone">Phone number</label>
+        <div class="field"><input type="tel" id="prof-phone" placeholder="09xx xxx xxxx" data-rule="phone"></div>
+        <div class="err">Enter a valid phone number.</div>
+        <label class="lbl" for="prof-emergency">Emergency contact <span class="opt">(optional)</span></label>
+        <div class="field"><input type="text" id="prof-emergency" placeholder="Name &amp; phone number"></div>
+        <button class="btn" type="submit" style="height:46px;font-size:15px">Save profile</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2 class="sec"><b><svg class="ic" style="width:14px;height:14px"><use href="#i-car"/></svg></b>Saved vehicles</h2>
+      <div class="vehicle-list" id="vehicle-list"></div>
+      <form id="vehicle-form" class="vehicle-add" novalidate>
+        <div class="field"><input type="text" id="veh-label" placeholder="Vehicle name (e.g. 2020 Toyota Vios)" aria-label="Vehicle model"></div>
+        <div class="field"><input type="text" id="veh-plate" placeholder="Plate number (e.g. ABC 1234)" aria-label="Plate number"></div>
+        <div class="veh-row">
+          <select id="veh-type" aria-label="Vehicle type">
+            <option value="Car">Car</option>
+            <option value="Motorcycle">Motorcycle</option>
+            <option value="Van / SUV">Van / SUV</option>
+            <option value="Truck">Truck</option>
+          </select>
+          <button class="btn ghost inline-btn" type="submit">Add vehicle</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <button class="btn danger-ghost" id="logout-btn" type="button">Log out</button>
+    </section>
+  </div>
+</section>
+
+<!-- Shared bottom navigation -->
+<nav class="tabs" id="app-tabs" aria-label="Main" hidden>
+  <a href="#home" data-tab="home"><svg class="ic"><use href="#i-home"/></svg>Home</a>
+  <button type="button" id="tab-shops"><svg class="ic"><use href="#i-pin"/></svg>Shops</button>
+  <a href="#bookings" data-tab="bookings"><svg class="ic"><use href="#i-list"/></svg>Activity</a>
+  <a href="#profile" data-tab="profile"><svg class="ic"><use href="#i-user"/></svg>Profile</a>
+</nav>
+
+<!-- Modals -->
+<div class="modal" id="forgot-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="forgot-title">Reset password</h2>
+      <button class="icon-close" type="button" data-close="forgot-modal" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="modal-sub">Enter your registered email and choose a new password.</p>
+    <form id="forgot-form" novalidate>
+      <div class="field"><input type="email" id="forgot-email" placeholder="Registered email" data-rule="email"></div>
+      <div class="err">Enter a valid email address.</div>
+      <div class="field"><input type="password" id="forgot-pass" placeholder="New password (min 8 chars)" data-rule="min8"></div>
+      <div class="err">Use at least 8 characters.</div>
+      <button class="btn" type="submit" style="height:48px;font-size:15px">Update password</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="notif-modal" role="dialog" aria-modal="true" aria-labelledby="notif-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="notif-title">Notifications</h2>
+      <button class="icon-close" type="button" data-close="notif-modal" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="notif-actions">
+      <button class="link-btn" id="notif-read-all" type="button">Mark all as read</button>
+    </div>
+    <div class="notif-list" id="notif-list"></div>
+  </div>
+</div>
+
+<div class="modal" id="call-modal" role="dialog" aria-modal="true" aria-labelledby="call-title" hidden>
+  <div class="modal-card center">
+    <span class="ok-badge"><svg class="ic"><use href="#i-phone"/></svg></span>
+    <h2 id="call-title">Call Shop</h2>
+    <p class="modal-sub" id="call-sub"></p>
+    <p class="call-number" id="call-number"></p>
+    <div class="shop-actions" style="margin-top:16px">
+      <a class="btn" id="call-tel" href="tel:">Dial now</a>
+      <button class="btn ghost" id="call-copy" type="button">Copy number</button>
+    </div>
+    <button class="link-btn" style="margin-top:14px" type="button" data-close="call-modal">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="chat-title">Technician chat</h2>
+      <button class="icon-close" type="button" data-close="chat-modal" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="chat-log" id="chat-log"></div>
+    <form id="chat-form" class="chat-form">
+      <input type="text" id="chat-input" placeholder="Send a message to the technician…" autocomplete="off">
+      <button class="btn inline-btn" type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-title" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="review-title">Rate service</h2>
+      <button class="icon-close" type="button" data-close="review-modal" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="modal-sub" id="review-shop-name"></p>
+    <form id="review-form" novalidate>
+      <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Rating">
+        <button type="button" data-star="1" aria-label="1 star">★</button>
+        <button type="button" data-star="2" aria-label="2 stars">★</button>
+        <button type="button" data-star="3" aria-label="3 stars">★</button>
+        <button type="button" data-star="4" aria-label="4 stars">★</button>
+        <button type="button" data-star="5" aria-label="5 stars">★</button>
+      </div>
+      <div class="field"><textarea id="review-text" rows="3" placeholder="How was the technician and service?" data-rule="required"></textarea></div>
+      <div class="err">Write a short comment about your experience.</div>
+      <button class="btn" type="submit" style="height:48px;font-size:15px">Submit review</button>
+    </form>
+  </div>
+</div>
+
+<p class="toast" id="toast" role="status"></p>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
